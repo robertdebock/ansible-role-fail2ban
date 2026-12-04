@@ -6,3 +6,8 @@
 
   roles:
     - role: robertdebock.fail2ban
+      fail2ban_action_configurations:
+        - action: iptables
+          section: Init
+          option: blocktype
+          value: DROP

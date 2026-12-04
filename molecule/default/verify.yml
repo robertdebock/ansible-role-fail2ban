@@ -7,3 +7,14 @@
   tasks:
     - name: Check if connection still works
       ansible.builtin.ping:
+
+    - name: Read the action configuration
+      ansible.builtin.slurp:
+        src: /etc/fail2ban/action.d/iptables.local
+      register: fail2ban_verify_action
+
+    - name: Test if the action is configured
+      ansible.builtin.assert:
+        that:
+          - "'blocktype = DROP' in (fail2ban_verify_action.content | b64decode)"
+        quiet: true
