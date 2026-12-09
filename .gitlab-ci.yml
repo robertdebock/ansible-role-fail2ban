@@ -23,7 +23,9 @@ molecule:
   parallel:
     matrix:
       - image: "enterpriselinux"
-        tag: "latest"
+        tag: "10"
+      - image: "enterpriselinux"
+        tag: "9"
       - image: "debian"
         tag: "latest"
       - image: "debian"
